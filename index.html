@@ -3,16 +3,193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8f6f0">
-<title>Italiano — Anki</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
+<title>Italiano — Vocabolario & Anki</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#242820;font:17px/1.6 system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}main{width:min(100%,440px);padding:36px 26px;background:#fff;border:1px solid #e6e2d9;border-radius:24px;text-align:center;box-shadow:0 12px 40px #252b2010}.flag{width:72px;height:48px;margin:0 auto 20px;border-radius:6px;background:linear-gradient(90deg,#009246 33.333%,#fff 33.333% 66.667%,#ce2b37 66.667%);border:1px solid #eee}h1{font-size:38px;line-height:1.15;margin:0}.tagline{color:#646961;margin:8px 0 28px}.count{font-size:32px;font-weight:700;margin:0}.meta{color:#646961;font-size:14px;margin:0 0 24px}a.download{display:block;background:#08783e;color:white;font-weight:700;text-decoration:none;padding:17px 12px;border-radius:12px}a:focus-visible{outline:3px solid #ce2b37;outline-offset:3px}.help{font-size:14px;color:#565c53;text-align:left;margin:24px 0 0;padding-left:1.2em}footer{font-size:12px;color:#646961;margin-top:24px}
+:root{--bg:#f7f4ec;--panel:#fff;--line:#e7e2d6;--text:#23271f;--muted:#666b62;--green:#0a7a40;--green-ink:#fff;--red:#c8323d;--soft:#eef3ec;--veil:#e3ded2;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--panel:#1f2226;--line:#30343a;--text:#ecebe6;--muted:#a3a69f;--green:#3fae6d;--green-ink:#0c1a12;--red:#e2646d;--soft:#22302a;--veil:#363a40}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+body::before{content:"";display:block;height:6px;background:linear-gradient(90deg,#009246 33.3%,#f4f1e8 33.3% 66.6%,#ce2b37 66.6%)}
+.wrap{width:min(100% - 32px,720px);margin:0 auto}
+header{text-align:center;padding:40px 0 24px}
+h1{font-size:clamp(40px,10vw,56px);line-height:1;margin:0;letter-spacing:-.02em}
+.tagline{margin:10px 0 0;color:var(--muted);font-style:italic}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px #1f251a0d}
+.anki{display:grid;gap:16px}
+.stats{display:flex;align-items:baseline;justify-content:center;gap:10px 24px;flex-wrap:wrap;text-align:center}
+.stat b{display:block;font-size:34px;line-height:1.1}
+.stat span{color:var(--muted);font-size:14px}
+.meta{text-align:center;color:var(--muted);font-size:13px;margin:0}
+a.download{display:block;text-align:center;background:var(--green);color:var(--green-ink);font-weight:700;font-size:18px;text-decoration:none;padding:16px;border-radius:14px}
+a.download:active{transform:scale(.99)}
+details{font-size:14px;color:var(--muted)}
+summary{cursor:pointer;font-weight:600;color:var(--text)}
+details ol{margin:8px 0 0;padding-left:1.3em}
+h2{font-size:24px;margin:40px 0 4px}
+.lead{margin:0 0 16px;color:var(--muted)}
+.toolbar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 0;display:grid;gap:8px}
+.toolbar[hidden]{display:none}
+input[type=search]{width:100%;font:inherit;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.toolbar button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:6px 12px;border-radius:999px;white-space:nowrap;cursor:pointer}
+.toolbar button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.toolbar .spacer{flex:1}
+.count{font-size:13px;color:var(--muted)}
+.lesson{margin-top:18px}
+.lesson h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.lesson h3 small{background:var(--soft);color:var(--green);border-radius:999px;padding:0 8px;font-size:12px;letter-spacing:0}
+.lesson:first-of-type h3::after{content:"nouveau";background:var(--red);color:#fff;border-radius:999px;padding:0 8px;font-size:11px;letter-spacing:.04em}
+ul{list-style:none;margin:0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.word{display:flex;align-items:stretch;border-top:1px solid var(--line)}
+.word:first-child{border-top:0}
+.word[hidden],.lesson[hidden]{display:none}
+.card{all:unset;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;padding:12px 16px;cursor:default;-webkit-tap-highlight-color:transparent}
+.fr{grid-column:1}
+.it{grid-column:2;font-weight:700;color:var(--green)}
+.ph{grid-column:2;font-size:13px;color:var(--muted)}
+@media (max-width:520px){.card{grid-template-columns:1fr}.fr,.it,.ph{grid-column:1}}
+.say{all:unset;width:48px;display:grid;place-items:center;font-size:18px;cursor:pointer;opacity:.75}
+.say:hover,.say:focus-visible{opacity:1}
+.quiz .card{cursor:pointer}
+.quiz:not(.reverse) .word:not(.open) :is(.it,.ph),.quiz.reverse .word:not(.open) .fr{color:transparent;background:var(--veil);border-radius:6px;user-select:none}
+.quiz.reverse .fr{order:3}
+.quiz.reverse .card{grid-template-columns:1fr}
+.quiz.reverse :is(.fr,.it,.ph){grid-column:1}
+.quiz:not(.reverse) .word:not(.open) .say{visibility:hidden}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.empty{text-align:center;color:var(--muted);padding:24px 0}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:40px 0 32px}
+@media (prefers-reduced-motion:no-preference){.word{transition:background .15s}.quiz .word:active{background:var(--soft)}}
 </style>
 </head>
-<body><main><div class="flag" aria-label="Drapeau italien" role="img"></div>
-<h1>Italiano</h1><p class="tagline">Piano piano, ma ogni giorno.</p>
-<p class="count">53 cartes</p><p class="meta">Français → Italien · Phonétique<br>Version 4cd09bb · 01/12/2026 22:54 (heure de Paris)</p>
-<a class="download" href="./italiano-4cd09bbdcdc183b9.apkg" download>Mettre à jour mon Anki</a>
-<ol class="help"><li>Touche le bouton, puis <b>Ouvrir</b> le fichier avec AnkiDroid.</li><li>Garde les options par défaut et touche <b>Importer</b>.</li><li>Les cartes déjà connues sont ignorées ou corrigées, sans toucher à leurs révisions.</li><li>Tu peux supprimer le fichier téléchargé ensuite.</li></ol>
-<footer>Paquet pédagogique public · Aucune donnée personnelle de l'apprenant · Aucun suivi d'utilisation ajouté à cette page.</footer>
-</main></body></html>
+<body>
+<div class="wrap">
+<header>
+<h1>Italiano 🇮🇹</h1>
+<p class="tagline">Piano piano, ma ogni giorno.</p>
+</header>
+
+<main>
+<section class="panel anki" aria-labelledby="anki-title">
+<h2 id="anki-title" style="margin:0;text-align:center;font-size:18px">Deck AnkiDroid</h2>
+<div class="stats"><div class="stat"><b>53</b><span>cartes</span></div><div class="stat"><b>6</b><span>leçons</span></div></div>
+<a class="download" href="./italiano-cba18714304a3a54.apkg" download>Mettre à jour mon Anki</a>
+<p class="meta">Version cba1871 · 02/12/2026 10:27 (heure de Paris)</p>
+<details><summary>Comment importer ?</summary>
+<ol><li>Touche le bouton, puis <b>Ouvrir</b> le fichier avec AnkiDroid.</li>
+<li>Garde les options par défaut et touche <b>Importer</b>.</li>
+<li>Les cartes déjà connues sont ignorées ou corrigées, sans toucher à leurs révisions.</li>
+<li>Tu peux supprimer le fichier téléchargé ensuite.</li></ol></details>
+</section>
+
+<h2 id="vocabolario">Vocabolario</h2>
+<p class="lead">Toutes les expressions étudiées, de la plus récente à la plus ancienne. En mode <b>Révision</b>, touche une ligne pour révéler la réponse.</p>
+
+<div class="toolbar" hidden>
+<input type="search" id="q" placeholder="Chercher un mot (français ou italien)…" autocomplete="off" aria-label="Chercher un mot">
+<div class="row chips" id="chips" role="group" aria-label="Leçon"></div>
+<div class="row">
+<button type="button" id="quiz" aria-pressed="false">🎯 Révision</button>
+<button type="button" id="reverse" aria-pressed="false" hidden>IT → FR</button>
+<button type="button" id="shuffle" hidden>🔀 Mélanger</button>
+<button type="button" id="hide" hidden aria-label="Tout cacher">↺ Cacher</button>
+<span class="spacer"></span><span class="count" id="count" aria-live="polite"></span>
+</div>
+</div>
+
+<div id="list">
+<section class="lesson" data-lesson="006"><h3>Leçon 006 <small>9</small></h3><ul><li class="word"><button type="button" class="card"><span class="fr">J&#x27;aime la musique</span><span class="it" lang="it">Mi piace la musica</span><span class="ph">mi PIA-tché la MOU-zi-ka</span></button></li><li class="word"><button type="button" class="card"><span class="fr">J&#x27;aime les pizzas</span><span class="it" lang="it">Mi piacciono le pizze</span><span class="ph">mi PIAT-tcho-no lé PIT-tsé</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Je n&#x27;aime pas la pizza</span><span class="it" lang="it">Non mi piace la pizza</span><span class="ph">non mi PIA-tché la PIT-tsa</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Aimes-tu les motos ?</span><span class="it" lang="it">Ti piacciono le moto?</span><span class="ph">ti PIAT-tcho-no lé MO-to</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Je préfère</span><span class="it" lang="it">Preferisco</span><span class="ph">pré-fé-RI-sko</span></button></li><li class="word"><button type="button" class="card"><span class="fr">S&#x27;il te plaît</span><span class="it" lang="it">Per favore</span><span class="ph">per fa-VO-ré</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Peux-tu ?</span><span class="it" lang="it">Puoi?</span><span class="ph">PWOÏ</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Moi aussi (en réponse à mi piace)</span><span class="it" lang="it">Anche a me</span><span class="ph">AN-ké a MÉ</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Plus</span><span class="it" lang="it">Più</span><span class="ph">PIOU</span></button></li></ul></section>
+<section class="lesson" data-lesson="005"><h3>Leçon 005 <small>16</small></h3><ul><li class="word"><button type="button" class="card"><span class="fr">Je parle</span><span class="it" lang="it">Parlo</span><span class="ph">PAR-lo</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Tu parles</span><span class="it" lang="it">Parli</span><span class="ph">PAR-li</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Il / elle parle</span><span class="it" lang="it">Parla</span><span class="ph">PAR-la</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Un peu</span><span class="it" lang="it">Un po&#x27;</span><span class="ph">oun PO</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Peu</span><span class="it" lang="it">Poco</span><span class="ph">PO-ko</span></button></li><li class="word"><button type="button" class="card"><span class="fr">J&#x27;apprends l&#x27;italien</span><span class="it" lang="it">Sto imparando l&#x27;italiano</span><span class="ph">sto im-pa-RAN-do li-ta-LIA-no</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Je suis débutant</span><span class="it" lang="it">Sono principiante</span><span class="ph">SO-no prin-tchi-PIAN-té</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Peux-tu parler lentement ?</span><span class="it" lang="it">Puoi parlare lentamente?</span><span class="ph">PWOÏ par-LA-ré len-ta-MEN-té</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Mais</span><span class="it" lang="it">Ma</span><span class="ph">MA</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Ce soir</span><span class="it" lang="it">Stasera</span><span class="ph">sta-SÉ-ra</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Moi aussi</span><span class="it" lang="it">Anch&#x27;io</span><span class="ph">an-KIO</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Bonne nuit</span><span class="it" lang="it">Buonanotte</span><span class="ph">bwo-na-NOT-té</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Je parle français</span><span class="it" lang="it">Parlo francese</span><span class="ph">PAR-lo fran-TCHÉ-zé</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Parles-tu français ?</span><span class="it" lang="it">Parli francese?</span><span class="ph">PAR-li fran-TCHÉ-zé</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Je parle français et un peu italien</span><span class="it" lang="it">Parlo francese e un po&#x27; italiano</span><span class="ph">PAR-lo fran-TCHÉ-zé é oun PO i-ta-LIA-no</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Parler</span><span class="it" lang="it">Parlare</span><span class="ph">par-LA-ré</span></button></li></ul></section>
+<section class="lesson" data-lesson="004"><h3>Leçon 004 <small>5</small></h3><ul><li class="word"><button type="button" class="card"><span class="fr">Bonsoir</span><span class="it" lang="it">Buonasera</span><span class="ph">bwo-na-SÉ-ra</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Je vais mal</span><span class="it" lang="it">Sto male</span><span class="ph">sto MA-lé</span></button></li><li class="word"><button type="button" class="card"><span class="fr">D&#x27;accord / ça marche</span><span class="it" lang="it">Va bene!</span><span class="ph">va BÈ-né</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Alors</span><span class="it" lang="it">Allora</span><span class="ph">al-LO-ra</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Je vais très bien</span><span class="it" lang="it">Sto molto bene</span><span class="ph">sto MOL-to BÈ-né</span></button></li></ul></section>
+<section class="lesson" data-lesson="003"><h3>Leçon 003 <small>10</small></h3><ul><li class="word"><button type="button" class="card"><span class="fr">D&#x27;où viens-tu ?</span><span class="it" lang="it">Di dove sei?</span><span class="ph">di DO-vé SÈÏ</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Je suis français</span><span class="it" lang="it">Sono francese</span><span class="ph">SO-no fran-TCHÉ-zé</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Tu es italien ?</span><span class="it" lang="it">Sei italiano?</span><span class="ph">SÈÏ i-ta-LIA-no</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Oui</span><span class="it" lang="it">Sì</span><span class="ph">SI</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Non</span><span class="it" lang="it">No</span><span class="ph">NO</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Aujourd&#x27;hui</span><span class="it" lang="it">Oggi</span><span class="ph">OD-dji</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Ça me fait plaisir</span><span class="it" lang="it">Mi fa piacere</span><span class="ph">mi fa pia-TCHÉ-ré</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Ça va ? (autre formulation que « Come stai? »)</span><span class="it" lang="it">Come va?</span><span class="ph">KO-mé VA</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Où vas-tu ?</span><span class="it" lang="it">Dove vai?</span><span class="ph">DO-vé VAÏ</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Je suis de Rome</span><span class="it" lang="it">Sono di Roma</span><span class="ph">SO-no di RO-ma</span></button></li></ul></section>
+<section class="lesson" data-lesson="002"><h3>Leçon 002 <small>4</small></h3><ul><li class="word"><button type="button" class="card"><span class="fr">Comment vas-tu ?</span><span class="it" lang="it">Come stai?</span><span class="ph">KO-mé STAÏ</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Je vais bien</span><span class="it" lang="it">Sto bene</span><span class="ph">sto BÈ-né</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Très bien</span><span class="it" lang="it">Molto bene</span><span class="ph">MOL-to BÈ-né</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Comme ci, comme ça</span><span class="it" lang="it">Così così</span><span class="ph">ko-ZI ko-ZI</span></button></li></ul></section>
+<section class="lesson" data-lesson="001"><h3>Leçon 001 <small>9</small></h3><ul><li class="word"><button type="button" class="card"><span class="fr">Salut (familier)</span><span class="it" lang="it">Ciao</span><span class="ph">TCHAO</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Bonjour</span><span class="it" lang="it">Buongiorno</span><span class="ph">bwon-DJOR-no</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Je m&#x27;appelle…</span><span class="it" lang="it">Mi chiamo…</span><span class="ph">mi KIA-mo</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Comment t&#x27;appelles-tu ?</span><span class="it" lang="it">Come ti chiami?</span><span class="ph">KO-mé ti KIA-mi</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Et toi ?</span><span class="it" lang="it">E tu?</span><span class="ph">é TOU</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Enchanté</span><span class="it" lang="it">Piacere</span><span class="ph">pia-TCHÉ-ré</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Merci</span><span class="it" lang="it">Grazie</span><span class="ph">GRAT-tsié</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Merci beaucoup</span><span class="it" lang="it">Grazie mille</span><span class="ph">GRAT-tsié MIL-lé</span></button></li><li class="word"><button type="button" class="card"><span class="fr">Au revoir</span><span class="it" lang="it">Arrivederci</span><span class="ph">ar-ri-vé-DÈR-tchi</span></button></li></ul></section>
+</div>
+<p class="empty" id="empty" hidden>Aucun mot trouvé.</p>
+</main>
+
+<footer>Contenu pédagogique public · Aucune donnée personnelle · Aucun suivi, aucune ressource externe.</footer>
+</div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const norm = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const body = document.body, sections = $$(".lesson"), words = $$(".word");
+  let lesson = "all";
+  words.forEach((w, i) => { w.dataset.i = i; w.dataset.s = norm(w.textContent); });
+
+  const chip = (label, value) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", value === lesson);
+    b.onclick = () => { lesson = value; $$("#chips button").forEach((c) => c.setAttribute("aria-pressed", c === b)); apply(); };
+    $("#chips").append(b);
+  };
+  chip("Tout", "all");
+  sections.forEach((s) => chip(s.dataset.lesson ? "Leçon " + s.dataset.lesson : "Divers", s.dataset.lesson));
+
+  function apply() {
+    const q = norm($("#q").value.trim());
+    let shown = 0;
+    sections.forEach((s) => {
+      let visible = 0;
+      $$(".word", s).forEach((w) => {
+        const ok = (lesson === "all" || s.dataset.lesson === lesson) && (!q || w.dataset.s.includes(q));
+        w.hidden = !ok; visible += ok;
+      });
+      s.hidden = !visible; shown += visible;
+    });
+    $("#count").textContent = shown + (shown > 1 ? " mots" : " mot");
+    $("#empty").hidden = shown > 0;
+  }
+
+  const toggle = (id, on) => $(id).setAttribute("aria-pressed", on);
+  $("#quiz").onclick = () => {
+    const on = body.classList.toggle("quiz");
+    toggle("#quiz", on);
+    ["#reverse", "#shuffle", "#hide"].forEach((id) => ($(id).hidden = !on));
+    words.forEach((w) => w.classList.remove("open"));
+  };
+  $("#reverse").onclick = () => { toggle("#reverse", body.classList.toggle("reverse")); words.forEach((w) => w.classList.remove("open")); };
+  $("#hide").onclick = () => words.forEach((w) => w.classList.remove("open"));
+  $("#shuffle").onclick = () => {
+    sections.forEach((s) => {
+      const ul = $("ul", s), items = $$(".word", ul);
+      for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
+      items.forEach((w) => { w.classList.remove("open"); ul.append(w); });
+    });
+  };
+  $("#list").addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (card && body.classList.contains("quiz")) card.parentElement.classList.toggle("open");
+  });
+  $("#q").addEventListener("input", apply);
+
+  if ("speechSynthesis" in window) {
+    words.forEach((w) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "say"; b.textContent = "🔊";
+      b.setAttribute("aria-label", "Écouter : " + $(".it", w).textContent);
+      b.onclick = () => {
+        const u = new SpeechSynthesisUtterance($(".it", w).textContent.replace(/…/g, ""));
+        u.lang = "it-IT"; u.rate = 0.85;
+        const voice = speechSynthesis.getVoices().find((v) => v.lang.replace("_", "-").startsWith("it"));
+        if (voice) u.voice = voice;
+        speechSynthesis.cancel(); speechSynthesis.speak(u);
+      };
+      w.append(b);
+    });
+  }
+
+  $(".toolbar").hidden = false;
+  apply();
+})();
+</script>
+</body>
+</html>
