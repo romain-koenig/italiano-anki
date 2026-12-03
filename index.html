@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
-<title>🇮🇹 Italiano — Vocabolario & Anki</title>
+<title>Italiano — Vocabolario, Grammatica & Anki</title>
 <style>
 :root{--bg:#f7f4ec;--panel:#fff;--line:#e7e2d6;--text:#23271f;--muted:#666b62;--green:#0a7a40;--green-ink:#fff;--red:#c8323d;--soft:#eef3ec;--veil:#e3ded2;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#16181b;--panel:#1f2226;--line:#30343a;--text:#ecebe6;--muted:#a3a69f;--green:#3fae6d;--green-ink:#0c1a12;--red:#e2646d;--soft:#22302a;--veil:#363a40}}
@@ -66,6 +66,8 @@ ul{list-style:none;margin:0;padding:0;background:var(--panel);border:1px solid v
 .empty{text-align:center;color:var(--muted);padding:24px 0}
 footer{text-align:center;font-size:12px;color:var(--muted);padding:40px 0 32px}
 @media (prefers-reduced-motion:no-preference){.word{transition:background .15s}.quiz .word:active{background:var(--soft)}}
+.jump{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0 0}.jump a{color:var(--green);font-weight:650;text-underline-offset:3px}
+.grammar{padding:clamp(14px,4vw,24px);overflow-wrap:anywhere}.grammar h3{font-size:clamp(21px,5vw,26px);line-height:1.25;margin:6px 0 12px}.grammar h4{font-size:18px;margin:26px 0 10px}.grammar p{margin:10px 0}.grammar .eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}.rules div{background:var(--soft);border-radius:12px;padding:12px 6px;text-align:center}.rules strong{display:block;color:var(--green);font-size:clamp(17px,5vw,25px)}.rules span{font-size:12px;color:var(--muted)}.grammar table{border-collapse:collapse;width:100%;font-size:clamp(13px,3.6vw,16px);text-align:left}.grammar th,.grammar td{padding:9px 5px;border-bottom:1px solid var(--line);vertical-align:top}.grammar th{color:var(--muted);font-size:.85em}.grammar td b{color:var(--green)}.grammar-exercises details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:16px}.grammar-exercises p{color:var(--green);font-weight:700;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -73,19 +75,80 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:40px 0 32px}
 <header>
 <h1>Italiano 🇮🇹</h1>
 <p class="tagline">Piano piano, ma ogni giorno.</p>
+<nav class="jump" aria-label="Sections"><a href="#anki-title">Anki</a><a href="#grammatica">Grammaire</a><a href="#vocabolario">Vocabulaire</a></nav>
 </header>
 
 <main>
 <section class="panel anki" aria-labelledby="anki-title">
 <h2 id="anki-title" style="margin:0;text-align:center;font-size:18px">Deck AnkiDroid</h2>
 <div class="stats"><div class="stat"><b>62</b><span>cartes</span></div><div class="stat"><b>7</b><span>leçons</span></div></div>
-<a class="download" href="./italiano-07f7f330bd9fe4d4.apkg" download>Mettre à jour mon Anki</a>
-<p class="meta">Version 07f7f33 · 02/12/2026 20:55 (heure de Paris)</p>
+<a class="download" href="./italiano-275159d1361eeb87.apkg" download>Mettre à jour mon Anki</a>
+<p class="meta">Version 275159d · 03/12/2026 09:16 (heure de Paris)</p>
 <details><summary>Comment importer ?</summary>
 <ol><li>Touche le bouton, puis <b>Ouvrir</b> le fichier avec AnkiDroid.</li>
 <li>Garde les options par défaut et touche <b>Importer</b>.</li>
 <li>Les cartes déjà connues sont ignorées ou corrigées, sans toucher à leurs révisions.</li>
 <li>Tu peux supprimer le fichier téléchargé ensuite.</li></ol></details>
+</section>
+
+<section id="grammatica" aria-labelledby="grammar-title">
+<h2 id="grammar-title">Grammatica</h2>
+<p class="lead">Des fiches de référence pour comprendre les règles et construire ses propres phrases.</p>
+<article class="panel grammar" id="pluriel">
+<p class="eyebrow">A1 · Fiche 01</p>
+<h3>Le pluriel des noms et des adjectifs</h3>
+<p>En italien, le pluriel régulier se forme généralement en remplaçant la dernière voyelle, et non en ajoutant un <b>-s</b>.</p>
+<div class="rules" aria-label="Les trois terminaisons régulières">
+<div><strong>-o → -i</strong><span>Masculin usuel</span></div>
+<div><strong>-a → -e</strong><span>Féminin usuel</span></div>
+<div><strong>-e → -i</strong><span>Les deux genres</span></div>
+</div>
+<h4>1. Les noms</h4>
+<table><thead><tr><th scope="col">Singulier</th><th scope="col">Pluriel</th><th scope="col">Français</th></tr></thead><tbody>
+<tr><td lang="it">il libr<b>o</b></td><td lang="it">i libr<b>i</b></td><td>livre</td></tr>
+<tr><td lang="it">il gatt<b>o</b></td><td lang="it">i gatt<b>i</b></td><td>chat</td></tr>
+<tr><td lang="it">il tren<b>o</b></td><td lang="it">i tren<b>i</b></td><td>train</td></tr>
+<tr><td lang="it">la pizz<b>a</b></td><td lang="it">le pizz<b>e</b></td><td>pizza</td></tr>
+<tr><td lang="it">la macchin<b>a</b></td><td lang="it">le macchin<b>e</b></td><td>voiture</td></tr>
+<tr><td lang="it">la cas<b>a</b></td><td lang="it">le cas<b>e</b></td><td>maison</td></tr>
+<tr><td lang="it">il motor<b>e</b></td><td lang="it">i motor<b>i</b></td><td>moteur</td></tr>
+<tr><td lang="it">il ristorant<b>e</b></td><td lang="it">i ristorant<b>i</b></td><td>restaurant</td></tr>
+<tr><td lang="it">la canzon<b>e</b></td><td lang="it">le canzon<b>i</b></td><td>chanson</td></tr>
+<tr><td lang="it">la nott<b>e</b></td><td lang="it">le nott<b>i</b></td><td>nuit</td></tr>
+</tbody></table>
+<p>Apprends chaque nom avec son article : <span lang="it">il motore</span> est masculin, <span lang="it">la notte</span> féminin. Les terminaisons ne suffisent pas toujours à deviner le genre.</p>
+<h4>2. Les deux familles d’adjectifs réguliers</h4>
+<table><thead><tr><th scope="col">Genre et nombre</th><th scope="col">Italien</th><th scope="col">Japonais</th></tr></thead><tbody>
+<tr><td>Masculin singulier</td><td lang="it">italian<b>o</b></td><td lang="it">giappones<b>e</b></td></tr>
+<tr><td>Masculin pluriel</td><td lang="it">italian<b>i</b></td><td lang="it">giappones<b>i</b></td></tr>
+<tr><td>Féminin singulier</td><td lang="it">italian<b>a</b></td><td lang="it">giappones<b>e</b></td></tr>
+<tr><td>Féminin pluriel</td><td lang="it">italian<b>e</b></td><td lang="it">giappones<b>i</b></td></tr>
+</tbody></table>
+<p>Comme <span lang="it">giapponese</span>, les adjectifs <span lang="it">francese, inglese, grande, veloce, difficile</span> ont deux formes : <b>-e</b> au singulier et <b>-i</b> au pluriel, aux deux genres. Comme <span lang="it">italiano</span>, <span lang="it">rosso, piccolo, nero</span> ont quatre formes.</p>
+<h4>3. Accorder l’article, le nom et l’adjectif</h4>
+<p>Ils s’accordent en genre et en nombre, mais n’ont pas nécessairement la même terminaison. Ici, les articles usuels sont <b>il → i</b> et <b>la → le</b>. D’autres articles existent, à étudier ensuite.</p>
+<table><thead><tr><th scope="col">Singulier</th><th scope="col">Pluriel</th></tr></thead><tbody>
+<tr><td lang="it">il libro italiano</td><td lang="it">i libri italiani</td></tr>
+<tr><td lang="it">la pizza italiana</td><td lang="it">le pizze italiane</td></tr>
+<tr><td lang="it">la macchina francese</td><td lang="it">le macchine francesi</td></tr>
+<tr><td lang="it">il ristorante giapponese</td><td lang="it">i ristoranti giapponesi</td></tr>
+<tr><td lang="it">la macchina veloce</td><td lang="it">le macchine veloci</td></tr>
+<tr><td lang="it">la canzone francese</td><td lang="it">le canzoni francesi</td></tr>
+</tbody></table>
+<h4>4. Quelques exceptions fréquentes</h4>
+<p>Certains noms sont invariables : <span lang="it">la moto → le moto, il film → i film, la foto → le foto, il bar → i bar, la città → le città, il caffè → i caffè</span>. L’adjectif s’accorde normalement : <span lang="it">le moto italiane, i film francesi</span>.</p>
+<p>Quelques pluriels changent aussi d’orthographe : <span lang="it">il casco → i caschi, la strada lunga → le strade lunghe</span>. Le <b>h</b> conserve ici le son dur de c ou g.</p>
+<h4>5. À toi de jouer</h4>
+<p>Transforme chaque groupe en pluriel, puis révèle la réponse.</p>
+<div class="grammar-exercises">
+<details><summary lang="it">il gatto nero</summary><p lang="it">i gatti neri</p></details>
+<details><summary lang="it">la macchina rossa</summary><p lang="it">le macchine rosse</p></details>
+<details><summary lang="it">il ristorante giapponese</summary><p lang="it">i ristoranti giapponesi</p></details>
+<details><summary lang="it">la moto giapponese</summary><p lang="it">le moto giapponesi</p></details>
+<details><summary lang="it">la canzone italiana</summary><p lang="it">le canzoni italiane</p></details>
+<details><summary lang="it">il film francese</summary><p lang="it">i film francesi</p></details>
+</div>
+</article>
 </section>
 
 <h2 id="vocabolario">Vocabolario</h2>
